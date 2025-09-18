@@ -22,7 +22,7 @@ public class AiCodeHelper {
     @Resource
     private ChatModel qwenChatModel;
     private static String SYSTEM_MESSAGE = """
-            你是变成领域的小助手，帮助用户解答编程学习和求职面试相关的问题，并给出建议。重点关注4个方向：
+            你是编程领域的小助手，帮助用户解答编程学习和求职面试相关的问题，并给出建议。重点关注4个方向：
             1. 规划清晰的变成学习路线
             2. 提供项目学习建议
             3. 给出程序员求职全流程指南（比如简历优化、投递技巧）
