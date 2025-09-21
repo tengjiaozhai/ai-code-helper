@@ -26,11 +26,7 @@ public class InterviewQuestionTool {
      * @param keyword 关键词
      * @return 面试题列表
      */
-    @Tool(name = "interviewQuestionSearch",value = """
-            Retrieves relevant interview questions from mianshiya.com based on a keyword.
-            Use this tool when the user asks for interview questions about specific technologies,
-            programming concepts, or job-related topics. The input should be a clear search term
-            """)
+    @Tool(name = "interviewQuestionSearch", value = "Retrieves relevant interview questions from mianshiya.com based on a keyword. Use this tool when the user asks for interview questions about specific technologies, programming concepts, or job-related topics. The input should be a clear search term.")
     public static String getQuestions(@P(value = "the keyword to search") String keyword) {
         List<String> questions = new ArrayList<>();
         // 构建搜索url

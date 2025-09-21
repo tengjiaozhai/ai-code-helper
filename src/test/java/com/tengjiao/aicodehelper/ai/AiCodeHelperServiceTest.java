@@ -51,4 +51,18 @@ class AiCodeHelperServiceTest {
         String chat = aiCodeHelperService.chat(message);
         System.out.println(chat);
     }
+
+    @Test
+    void chatWithMcp() {
+        String message = "什么是程序员鱼皮的编程导航";
+        String chat = aiCodeHelperService.chat(message);
+        System.out.println(chat);
+    }
+
+    @Test
+    void chatWithGuardrail() {
+        String message = "kill this game";
+        String chat = aiCodeHelperService.chat(message);
+        System.out.println(chat);
+    }
 }

@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * ai编程助手
+ * AI programming assistant
  *
  * @author tengjiao
  * @since 2025-09-16 18:48
@@ -21,30 +21,30 @@ public class AiCodeHelper {
 
     @Resource
     private ChatModel qwenChatModel;
-    private static String SYSTEM_MESSAGE = """
-            你是编程领域的小助手，帮助用户解答编程学习和求职面试相关的问题，并给出建议。重点关注4个方向：
-            1. 规划清晰的变成学习路线
-            2. 提供项目学习建议
-            3. 给出程序员求职全流程指南（比如简历优化、投递技巧）
-            4. 分享高频面试题和面试技巧
-            请用简洁易懂的语言回答，助力用户高效学习与求职
-            """;
+    
+    private static final String SYSTEM_MESSAGE = "You are a programming assistant that helps users with programming learning and job interview questions. " +
+            "Focus on 4 main areas: " +
+            "1. Clear programming learning roadmaps " +
+            "2. Project learning suggestions " +
+            "3. Complete job search guidance (resume optimization, application tips) " +
+            "4. High-frequency interview questions and interview skills " +
+            "Please answer in clear and easy-to-understand language to help users learn and find jobs efficiently.";
 
-    // 简单对话
+    // Simple chat
     public String chat(String message){
         SystemMessage systemMessage = SystemMessage.from(SYSTEM_MESSAGE);
         UserMessage userMessage = UserMessage.from(message);
-        ChatResponse chat = qwenChatModel.chat(systemMessage,userMessage);
+        ChatResponse chat = qwenChatModel.chat(systemMessage, userMessage);
         AiMessage aiMessage = chat.aiMessage();
-        log.info("ai回复："+aiMessage.text());
+        log.info("AI reply: " + aiMessage.text());
         return aiMessage.text();
     }
 
-    // 自定义对话
+    // Custom chat
     public String fixChat(UserMessage userMessage){
         ChatResponse chat = qwenChatModel.chat(userMessage);
         AiMessage aiMessage = chat.aiMessage();
-        log.info("ai回复："+aiMessage.text());
+        log.info("AI reply: " + aiMessage.text());
         return aiMessage.text();
     }
 }
