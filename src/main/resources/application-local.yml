@@ -1,0 +1,11 @@
+langchain4j:
+  community:
+    dashscope:
+      chat-model:
+        api-key: sk-1f612002f98343a6891a6bf27100b282
+        model-name: qwen-max
+      embedding-model:
+        api-key: sk-1f612002f98343a6891a6bf27100b282
+        model-name: text-embedding-v4
+bigmodel:
+  api-key: 832b08bb844047208b5148642bf96599.kKddyuFiZX7wOMov
